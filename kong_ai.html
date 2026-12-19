@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KONG AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090b13;--panel:#111522;--line:#252b3d;--text:#f4f5fb;--muted:#9299ad;--purple:#8757ff;--purple2:#6238d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,Segoe UI,sans-serif;height:100vh}
+.app{height:100vh;display:grid;grid-template-columns:260px 1fr}
+aside{background:#0d101a;border-right:1px solid var(--line);padding:20px 15px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 7px 18px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#a47aff,#582bd1);display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 7px 25px #7846ff55}
+.brand strong{font-size:19px;letter-spacing:.5px}.brand small{display:block;color:#a58bff;font-size:10px;letter-spacing:2px;margin-top:3px}
+.new{border:1px solid #4e3b86;background:#21183a;color:white;border-radius:12px;padding:12px;text-align:left;font-weight:650;cursor:pointer}
+.side-label{color:#727b91;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin:8px 7px 0}
+.history{color:#aeb5c7;padding:10px;border-radius:9px;cursor:pointer}.history:hover{background:#191e2c}
+.profile{margin-top:auto;border-top:1px solid var(--line);padding:15px 6px 3px;display:flex;align-items:center;gap:10px;color:#c5cada}
+.avatar{width:34px;height:34px;border-radius:50%;background:#29213f;display:grid;place-items:center;color:#c8adff}
+main{display:flex;flex-direction:column;min-width:0}
+.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#cbd0df}
+.status{font-size:12px;color:#8cdda9}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#50d78a;margin-right:8px}
+.content{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:45px 20px 25px}
+.welcome{max-width:690px;width:100%;margin:auto 0;text-align:center}
+.biglogo{width:68px;height:68px;margin:0 auto 20px;border-radius:23px;background:linear-gradient(135deg,#a47aff,#582bd1);display:grid;place-items:center;font-size:37px;font-weight:900;box-shadow:0 10px 45px #7846ff44}47%{transform:scaleY(.12)}}.mic.listening{background:#652e58;border-color:#ed72c6;box-shadow:0 0 0 4px #ed72c622}
+h1{font-size:36px;margin:0 0 10px;letter-spacing:-1px}.subtitle{color:var(--muted);font-size:16px;margin:0 0 32px}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:left}
+.suggestion{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:14px;color:#dce0ec;cursor:pointer}.suggestion:hover{border-color:#7653d5;background:#171a2a}
+.suggestion b{display:block;margin-bottom:5px}.suggestion span{color:var(--muted);font-size:13px}
+.messages{width:min(760px,100%);display:flex;flex-direction:column;gap:20px;margin:0 auto}
+.msg{display:flex;gap:12px;align-items:flex-start;line-height:1.65;white-space:pre-wrap}.msg.user{justify-content:flex-end}.bubble{max-width:82%;padding:13px 16px;border-radius:16px;background:#171c2a;color:#e9ebf4}.user .bubble{background:#5434a5}.mini{width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(135deg,#a47aff,#582bd1);display:grid;place-items:center;font-weight:800}
+.composer-wrap{padding:15px 20px 23px}.composer{max-width:760px;margin:auto;border:1px solid #343b50;background:#121725;border-radius:18px;padding:10px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 12px 40px #0005}
+textarea{flex:1;resize:none;max-height:150px;min-height:44px;background:transparent;border:0;outline:0;color:white;padding:12px;font:15px inherit}.attach{width:43px;height:43px;flex:none;border:1px solid #4c5267;border-radius:13px;background:#1a2030;color:#d7dbea;font-size:26px;line-height:1;cursor:pointer}.attach:hover{border-color:#9874ff;background:#24213a}
+.attachment-info{max-width:760px;margin:7px auto 0;color:#b9c0d2;font-size:12px;min-height:0}.attachment-info:empty{display:none}.attachment-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #343b50;border-radius:10px;background:#171d2b}.attachment-chip button{border:0;background:transparent;color:#ff9eae;cursor:pointer;font-size:16px}
+.send{width:43px;height:43px;border:0;border-radius:13px;background:linear-gradient(135deg,#966cff,#653bd8);color:white;font-size:19px;cursor:pointer}.send:disabled{opacity:.4;cursor:default}
+.note{text-align:center;color:#697187;font-size:11px;margin:10px 0 0}
+@media(max-width:700px){.app{grid-template-columns:1fr}aside{display:none}.top{padding:0 17px}.content{padding:30px 15px}.suggestions{grid-template-columns:1fr}h1{font-size:30px}.composer-wrap{padding:12px}}
+
+.studio-panel{width:min(760px,100%);margin:0 auto 24px;padding:14px;border:1px solid #35304d;background:#121624;border-radius:16px}
+.studio-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.studio-status{font-size:12px;color:#e8bb73}.studio-status.online{color:#8cdda9}
+.studio-actions{display:flex;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.studio-btn,.studio-send{border:1px solid #514276;background:#211a36;color:#eee8ff;border-radius:10px;padding:9px 12px;cursor:pointer}
+.studio-btn:hover,.studio-send:hover{border-color:#9b79ff;background:#2a2045}
+.studio-code{width:100%;min-height:85px;max-height:220px;resize:vertical;background:#0b0f19;border:1px solid #30364a;border-radius:10px;padding:11px;color:#e9e7f4;font:13px/1.5 Consolas,monospace;outline:none}
+.studio-send{width:100%;margin-top:8px;background:linear-gradient(135deg,#8054e8,#5935bd);border:0;font-weight:650}
+.studio-help{color:#858da3;font-size:11px;margin-top:8px}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">K</div><div><strong>KONG AI</strong><small>YOUR PERSONAL AI</small></div></div>
+  <button class="new" id="newChat">＋ Новый чат</button>
+  <div class="side-label">Недавние</div>
+  <div id="history"></div>
+  <div class="profile"><div class="avatar">Я</div><div><b>Мой профиль</b><div style="font-size:12px;color:#828ba0">KONG AI</div></div></div>
+</aside>
+<main>
+  <header class="top"><span>Новый разговор</span><span class="status">Система готова</span></header>
+  <section class="studio-panel">
+    <div class="studio-head"><strong>🎮 Roblox Studio</strong><span id="studioStatus" class="studio-status">Проверяю связь…</span></div>
+    <div class="studio-actions">
+      <button id="makePart" class="studio-btn">＋ Создать блок</button>
+      <button id="makeModel" class="studio-btn">▣ Создать модель</button>
+    </div>
+    <textarea id="studioCode" class="studio-code" rows="4" placeholder="Вставь сюда код Luau, чтобы отправить его в Roblox Studio..."></textarea>
+    <button id="sendCode" class="studio-send">Отправить скрипт в Roblox Studio</button>
+    <div class="studio-help">Открой KONG Bridge и включи плагин KONG Studio в Roblox Studio.</div>
+  </section>
+
+  <section class="content" id="content">
+    <div class="welcome" id="welcome">
+      <div class="biglogo">K</div><h1>Привет! Я KONG AI</h1>
+      <p class="subtitle">Твой личный ИИ-помощник. Что будем создавать сегодня?</p>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Объясни сложную тему простыми словами"><b>✦ Объяснить тему</b><span>Разберёмся даже в сложном</span></button>
+        <button class="suggestion" data-prompt="Помоги написать красивый текст"><b>✎ Написать текст</b><span>Идеи, письма и сочинения</span></button>
+        <button class="suggestion" data-prompt="Помоги написать программу"><b>⌘ Помочь с кодом</b><span>Программирование и сайты</span></button>
+        <button class="suggestion" data-prompt="Придумай интересную идею для проекта"><b>⚡ Придумать идею</b><span>Новые проекты и решения</span></button>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+  </section>
+  <div class="composer-wrap">
+    <div class="composer">
+      <button class="attach" id="attach" title="Прикрепить файл или фото" aria-label="Прикрепить файл или фото">＋</button>
+      <input type="file" id="fileInput" hidden accept="image/*,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
+      <textarea id="prompt" rows="1" placeholder="Напиши сообщение KONG AI..."></textarea>
+      <button class="send" id="send" title="Отправить">➤</button>
+    </div>
+    <div id="attachmentInfo" class="attachment-info" aria-live="polite"></div>
+    <div class="note">KONG AI — локальная демоверсия. Roblox Studio подключается через KONG Bridge.</div>
+  </div>
+</main>
+</div>
+<script>
+const input=document.getElementById('prompt'), messages=document.getElementById('messages'), welcome=document.getElementById('welcome'), content=document.getElementById('content'), send=document.getElementById('send'), historyBox=document.getElementById('history');
+const attachBtn=document.getElementById('attach'), fileInput=document.getElementById('fileInput'), attachmentInfo=document.getElementById('attachmentInfo');
+let selectedFile=null;
+attachBtn.onclick=()=>fileInput.click();
+fileInput.addEventListener('change',()=>{
+ selectedFile=fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+ attachmentInfo.innerHTML='';
+ if(selectedFile){
+   const chip=document.createElement('span');chip.className='attachment-chip';
+   const label=document.createElement('span');label.textContent='📎 '+selectedFile.name+' ('+Math.max(1,Math.round(selectedFile.size/1024))+' КБ)';
+   const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='Убрать файл';
+   remove.onclick=()=>{selectedFile=null;fileInput.value='';attachmentInfo.innerHTML=''};
+   chip.append(label,remove);attachmentInfo.append(chip);
+ }
+});
+
+let chats=[];
+function addMessage(text,who){welcome.style.display='none';const row=document.createElement('div');row.className='msg '+(who==='user'?'user':'');if(who!=='user'){const icon=document.createElement('div');icon.className='mini';icon.textContent='Z';row.append(icon)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(bubble);messages.append(row);content.scrollTop=content.scrollHeight;return row}
+function calculateExpression(source){
+ const cleaned=source.replace(/,/g,'.').replace(/[×х]/gi,'*').replace(/÷/g,'/');
+ if(!/^[\d\s+\-*/().%^]+$/.test(cleaned))return null;
+ const tokens=cleaned.match(/\d+(?:\.\d+)?|[()+\-*/%^]/g);
+ if(!tokens||tokens.join('')!==cleaned.replace(/\s/g,''))return null;
+ let pos=0;
+ function expr(){let v=term();while(tokens[pos]==='+'||tokens[pos]==='-'){const op=tokens[pos++],r=term();v=op==='+'?v+r:v-r}return v}
+ function term(){let v=power();while(['*','/','%'].includes(tokens[pos])){const op=tokens[pos++],r=power();if((op==='/'||op==='%')&&r===0)throw Error('zero');v=op==='*'?v*r:op==='/'?v/r:v%r}return v}
+ function power(){let v=atom();if(tokens[pos]==='^'){pos++;v=Math.pow(v,power())}return v}
+ function atom(){if(tokens[pos]==='-'){pos++;return -atom()}if(tokens[pos]==='+'){pos++;return atom()}if(tokens[pos]==='('){pos++;const v=expr();if(tokens[pos++]!==')')throw Error('bracket');return v}const n=Number(tokens[pos++]);if(!Number.isFinite(n))throw Error('number');return n}
+ try{const result=expr();if(pos!==tokens.length||!Number.isFinite(result))return null;return Number(result.toFixed(8)).toString()}catch(e){return null}
+}
+const conversationMemory=[];
+function answer(q){
+ const s=q.toLowerCase().trim();
+ const previousUser=[...conversationMemory].reverse().find(x=>x.role==="user");
+ const mathText=s.replace(/^(сколько будет|посчитай|вычисли|реши|чему равно)\s*/,'').replace(/[?=]$/,'').trim();
+ const math=calculateExpression(mathText);
+ if(math!==null)return 'Ответ: '+math+' ✅';
+ if(/^(привет|здравствуй|здравствуйте|хай|ку\b|добрый день|доброе утро|добрый вечер)/.test(s))return 'Привет! 👋 Я KONG AI. Помню ход нашего разговора в этом чате. Могу помогать с Roblox Studio, Luau, программированием, математикой и текстами. Что создаём?';
+ if(/как дела|как ты/.test(s))return 'Отлично! Готов продолжать наш проект. 😊';
+ if(/кто ты|что ты умеешь|расскажи о себе/.test(s))return 'Я KONG AI — цифровой помощник. У меня есть встроенные знания по Roblox Studio и Luau, примеры игровых систем, простые вычисления и контекст текущего разговора. Важно: пока я не подключён к большой языковой модели, поэтому мои ответы основаны на встроенных правилах и примерах.';
+ if(/спасибо|благодарю/.test(s))return 'Пожалуйста! Рад помочь. Если хочешь, можем сразу добавить эту механику в Roblox Studio.';
+ if(/пока|до свидания|увидимся/.test(s))return 'До встречи! 👋';
+ if(/что такое (html|css|javascript|js)\b/.test(s)){
+   if(/html/.test(s))return 'HTML — язык разметки, который задаёт структуру веб-страницы: заголовки, текст, изображения, кнопки и ссылки.';
+   if(/css/.test(s))return 'CSS отвечает за внешний вид сайта: цвета, шрифты, размеры, расположение блоков и адаптацию под экран.';
+   return 'JavaScript добавляет сайту поведение: обработку нажатий, вычисления, интерактивность и работу с данными.';
+ }
+ if(/roblox|роблокс|studio|студио|luau|lua|скрипт/.test(s)){
+   if(/leaderstats|таблиц[ау] лидеров|очки|монет|деньг|валют/.test(s))return 'Система монет и таблица лидеров\nКуда вставить: обычный Script в ServerScriptService.\n\n```lua\nlocal Players = game:GetService("Players")\n\nPlayers.PlayerAdded:Connect(function(player)\n    local leaderstats = Instance.new("Folder")\n    leaderstats.Name = "leaderstats"\n    leaderstats.Parent = player\n\n    local coins = Instance.new("IntValue")\n    coins.Name = "Coins"\n    coins.Value = 0\n    coins.Parent = leaderstats\nend)\n```\n\nЭто создаёт игроку значение Coins в таблице лидеров. Для сохранения между серверами нужна отдельная система DataStore.';
+   if(/сохран|datastore|данн/.test(s))return 'Сохранение данных делается через DataStoreService. Важно: включи Game Settings → Security → Enable Studio Access to API Services для тестирования в Studio. Код должен выполняться на сервере.\n\n```lua\nlocal DataStoreService = game:GetService("DataStoreService")\nlocal Players = game:GetService("Players")\nlocal coinsStore = DataStoreService:GetDataStore("PlayerCoins_v1")\n\nPlayers.PlayerAdded:Connect(function(player)\n    local key = "player_" .. player.UserId\n    local success, savedValue = pcall(function()\n        return coinsStore:GetAsync(key)\n    end)\n    local value = 0\n    if success and typeof(savedValue) == "number" then\n        value = savedValue\n    end\n    local stats = Instance.new("Folder")\n    stats.Name = "leaderstats"\n    stats.Parent = player\n    local coins = Instance.new("IntValue")\n    coins.Name = "Coins"\n    coins.Value = value\n    coins.Parent = stats\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n    local stats = player:FindFirstChild("leaderstats")\n    local coins = stats and stats:FindFirstChild("Coins")\n    if not coins then return end\n    local key = "player_" .. player.UserId\n    local success, err = pcall(function()\n        coinsStore:SetAsync(key, coins.Value)\n    end)\n    if not success then warn("Не удалось сохранить монеты:", err) end\nend)\n```\n\nДля серьёзной игры добавь повторные попытки сохранения и обработку BindToClose. Не используй этот пример как единственную защиту ценных данных.';
+   if(/убий|kill|урон|опасн|лава|kill brick/.test(s))return 'Блок, который наносит урон при касании\nКуда вставить: обычный Script внутрь Part в Workspace.\n\n```lua\nlocal part = script.Parent\nlocal DAMAGE = 100\nlocal debounce = {}\n\npart.Touched:Connect(function(hit)\n    local character = hit:FindFirstAncestorOfClass("Model")\n    if not character then return end\n    local humanoid = character:FindFirstChildOfClass("Humanoid")\n    if not humanoid or debounce[humanoid] then return end\n\n    debounce[humanoid] = true\n    humanoid:TakeDamage(DAMAGE)\n    task.delay(1, function()\n        debounce[humanoid] = nil\n    end)\nend)\n```\n\nУстанови Part в нужное место и проверь CanTouch = true.';
+   if(/чекпоинт|checkpoint|контрольн.*точ|возрожд/.test(s))return 'Простой чекпоинт\nПодготовка: создай Folder с именем Checkpoints в Workspace и положи туда Parts с именами 1, 2, 3 и так далее. Добавь Script в ServerScriptService.\n\n```lua\nlocal Players = game:GetService("Players")\nlocal checkpoints = workspace:WaitForChild("Checkpoints")\nlocal reached = {}\n\nlocal function connectCheckpoint(part)\n    part.Touched:Connect(function(hit)\n        local character = hit:FindFirstAncestorOfClass("Model")\n        local player = character and Players:GetPlayerFromCharacter(character)\n        if not player then return end\n        local number = tonumber(part.Name)\n        if not number then return end\n        reached[player] = math.max(reached[player] or 0, number)\n        player:SetAttribute("Checkpoint", reached[player])\n    end)\nend\n\nfor _, part in ipairs(checkpoints:GetChildren()) do\n    if part:IsA("BasePart") then connectCheckpoint(part) end\nend\n\nPlayers.PlayerAdded:Connect(function(player)\n    player.CharacterAdded:Connect(function(character)\n        local number = player:GetAttribute("Checkpoint") or 1\n        local point = checkpoints:FindFirstChild(tostring(number))\n        if point then\n            character:WaitForChild("HumanoidRootPart").CFrame = point.CFrame + Vector3.new(0, 4, 0)\n        end\n    end)\nend)\n```\n\nДля полной системы добавь сохранение чекпоинта через DataStore и проверку порядка точек.';
+   if(/телепорт|teleport/.test(s))return 'Телепорт при касании\nКуда вставить: Script внутрь Part-телепорта в Workspace. Создай в Workspace второй Part с именем Destination.\n\n```lua\nlocal Players = game:GetService("Players")\nlocal pad = script.Parent\nlocal destination = workspace:WaitForChild("Destination")\nlocal busy = {}\n\npad.Touched:Connect(function(hit)\n    local character = hit:FindFirstAncestorOfClass("Model")\n    local player = character and Players:GetPlayerFromCharacter(character)\n    if not player or busy[player] then return end\n    local root = character:FindFirstChild("HumanoidRootPart")\n    if not root then return end\n    busy[player] = true\n    character:PivotTo(destination.CFrame + Vector3.new(0, 4, 0))\n    task.wait(1)\n    busy[player] = nil\nend)\n```\n\nОба объекта должны находиться в Workspace.';
+   if(/скорост|speed|бег|ходьб|спринт/.test(s))return 'Изменение скорости игрока\nКуда вставить: Script в ServerScriptService.\n\n```lua\nlocal Players = game:GetService("Players")\nlocal NORMAL_SPEED = 16\nlocal FAST_SPEED = 24\n\nPlayers.PlayerAdded:Connect(function(player)\n    player.CharacterAdded:Connect(function(character)\n        local humanoid = character:WaitForChild("Humanoid")\n        humanoid.WalkSpeed = FAST_SPEED\n    end)\nend)\n```\n\nЭтот пример всегда задаёт скорость 24. Для спринта с клавишей понадобится LocalScript и RemoteEvent с серверной проверкой.';
+   if(/инструмент|tool|меч|оруж|урон от/.test(s))return 'Для меча или другого Tool создай Tool в StarterPack и добавь Handle. Клиент может сообщать о попытке удара через RemoteEvent, но сервер обязан сам проверять дистанцию, время между ударами и цель. Не доверяй клиенту решение о нанесении урона. Уточни: нужен простой меч, стрельба или инструмент для добычи ресурсов?';
+   if(/gui|интерфейс|кнопк|магазин|shop/.test(s))return 'Для интерфейса используй ScreenGui в StarterGui, а внутри TextButton, TextLabel и LocalScript. Если кнопка покупает предмет или выдаёт монеты, LocalScript должен отправлять запрос через RemoteEvent в ReplicatedStorage, а серверный Script — проверять цену и баланс. Так игрок не сможет просто выдать себе деньги на клиенте.';
+   if(/ошибк|error|не работает|почин|исправ/.test(s))return 'Помогу найти ошибку в Roblox Studio. Пришли полный красный текст из окна Output и сам скрипт. Ещё напиши, где лежит скрипт (например, ServerScriptService или StarterGui) и что должно происходить. Я проверю типичные причины: неправильное имя объекта, неверный тип Script/LocalScript, nil, отсутствие RemoteEvent или запуск не на той стороне.';
+   if(/куда встав|куда помест|где писать/.test(s))return 'Быстрая шпаргалка по размещению:\n• ServerScriptService — серверная логика и награды.\n• StarterPlayer → StarterPlayerScripts — LocalScript для действий игрока.\n• StarterGui — интерфейсы и LocalScript кнопок.\n• ReplicatedStorage — общие ModuleScript, RemoteEvent и RemoteFunction.\n• Workspace — игровые объекты; Script внутри детали, если логика относится к ней.\n• StarterPack — инструменты Tool.\n\nОпиши скрипт, и я скажу точное место.';
+   if(/как создать|сделай|напиши|создай|система/.test(s))return 'Сделаем! 🎮 Чтобы написать подходящую систему Roblox, мне нужно понять три вещи: что игрок должен делать, что должно происходить в игре и нужна ли система сохранения данных? Могу подготовить готовый Luau-скрипт и указать точное место для каждого объекта.';
+   return 'Я помогу с Roblox Studio и Luau. Могу написать игровые системы, объяснить Script/LocalScript/ModuleScript, подсказать размещение объектов и разобрать ошибки Output.\n\nНапример, попроси: «сделай чекпоинты», «создай магазин», «сделай монеты с сохранением» или пришли свой скрипт для проверки.';
+ }
+ if(/код|программ|сайт|html|javascript|css/.test(s))return 'Помогу с программированием! 💻 Напиши, что должно получиться, какой язык используешь и какую ошибку видишь. Я постараюсь дать пример кода и объяснить его по шагам.';
+ if(/стих|сочин|эссе|текст|поздравлен|письмо/.test(s))return 'Конечно, помогу с текстом ✍️ Укажи тему, для кого он предназначен, объём и желаемый стиль.';
+ if(/иде[яи]|придумай|проект/.test(s))return 'Вот идеи: мини-игра с уровнями и рекордами, викторина с очками, симулятор с улучшениями, обби с чекпоинтами или tycoon с покупками. Скажи жанр — придумаю подробный план.';
+ if(/объясни|почему|как работает|расскажи/.test(s) && previousUser)return 'Поясню подробнее. Ты до этого написал: «'+previousUser.text+'».\n\nУточни, какую часть разобрать: принцип работы, отдельные строки кода или куда это вставить?';
+ if(/погода|курс валют|новости|сейчас|сегодняшн/.test(s))return 'Для свежей информации нужен доступ к актуальным источникам. В этой локальной версии веб-поиск пока не подключён.';
+ if(/ещ[её]|продолж|а дальше|потом/.test(s) && previousUser)return 'Продолжим тему «'+previousUser.text+'». Напиши, какую следующую часть нужно сделать, и я помогу пошагово.';
+ return 'Я понял запрос: «'+q+'».\n\nЯ могу помогать с Roblox Studio, Luau, программированием, математикой, текстами и идеями. Если вопрос про Roblox — напиши, что именно должно происходить в игре, и я подберу пример кода с местом установки.\n\nЧестно: это расширенный локальный помощник с базой примеров и памятью текущего чата, но ещё не полноценная большая языковая модель.';
+}
+function submit(text=input.value.trim()){if(!text && !selectedFile)return;
+ const file=selectedFile; const shownText=(text || 'Посмотри этот файл')+(file?'\n📎 Прикреплён файл: '+file.name:'');
+ input.value='';input.style.height='44px';addMessage(shownText,'user');
+ selectedFile=null;fileInput.value='';attachmentInfo.innerHTML='';
+ conversationMemory.push({role:'user',text:text || shownText});if(conversationMemory.length>24)conversationMemory.shift();const row=addMessage('Думаю…','ai');setTimeout(()=>{const reply=file?'Файл «'+file.name+'» прикреплён к сообщению. Пока я вижу только имя файла, но не могу прочитать его содержимое. Для анализа файла нужна серверная ИИ-модель.':answer(text);row.querySelector('.bubble').textContent=reply;conversationMemory.push({role:'assistant',text:reply});if(conversationMemory.length>24)conversationMemory.shift()},450);const item=document.createElement('div');item.className='history';item.textContent=text.length>25?text.slice(0,25)+'…':text;item.onclick=()=>{};historyBox.prepend(item)}
+send.onclick=()=>submit();input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});input.addEventListener('input',()=>{input.style.height='44px';input.style.height=Math.min(input.scrollHeight,150)+'px'});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;submit()});
+document.getElementById('newChat').onclick=()=>{messages.innerHTML='';conversationMemory.length=0;welcome.style.display='block';document.querySelector('.top span').textContent='Новый разговор';input.focus()};
+
+const studioStatus=document.getElementById('studioStatus');
+async function studioRequest(path, body){
+ try{
+  const response=await fetch(path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  return await response.json();
+ }catch(e){throw e}
+}
+async function checkStudio(){
+ try{
+  const s=await studioRequest('/api/status');
+  studioStatus.textContent=s.pluginConnected?'Плагин подключён':'Мост запущен · жду плагин';
+  studioStatus.classList.toggle('online',!!s.pluginConnected);
+ }catch(e){studioStatus.textContent='Нет связи · запусти KONG Bridge';studioStatus.classList.remove('online')}
+}
+async function sendStudioCommand(command){
+ try{
+  await studioRequest('/api/command',command);
+  studioStatus.textContent='Команда отправлена · жду Roblox Studio';
+  studioStatus.classList.add('online');
+ }catch(e){studioStatus.textContent='Не удалось отправить · запусти KONG Bridge';studioStatus.classList.remove('online');alert('Не удалось связаться с KONG Bridge. Сначала запусти start_kong_bridge.bat.')}
+}
+document.getElementById('makePart').onclick=()=>sendStudioCommand({type:'create_part',name:'KONG_Block'});
+document.getElementById('makeModel').onclick=()=>sendStudioCommand({type:'create_model',name:'KONG_Model'});
+document.getElementById('sendCode').onclick=()=>{
+ const code=document.getElementById('studioCode').value.trim();
+ if(!code){alert('Сначала вставь код Luau.');return}
+ sendStudioCommand({type:'insert_script',name:'KONG_Script',parent:'ServerScriptService',source:code});
+};
+checkStudio();setInterval(checkStudio,2500);
+
+</script>
+</body>
+</html>
